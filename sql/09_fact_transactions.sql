@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS dw.fact_transactions;
+DROP TABLE IF EXISTS dw.fact_transactions CASCADE;
 
 CREATE TABLE dw.fact_transactions (
     transaction_id  TEXT PRIMARY KEY,

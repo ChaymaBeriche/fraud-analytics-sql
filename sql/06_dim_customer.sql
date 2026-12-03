@@ -1,7 +1,7 @@
 -- A new folder for the final star schema
 CREATE SCHEMA IF NOT EXISTS dw;
 
-DROP TABLE IF EXISTS dw.dim_customer;
+DROP TABLE IF EXISTS dw.dim_customer CASCADE;
 
 -- 1. The shape of the table
 CREATE TABLE dw.dim_customer (

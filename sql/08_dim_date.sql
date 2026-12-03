@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS dw.dim_date;
+DROP TABLE IF EXISTS dw.dim_date CASCADE;
 
 CREATE TABLE dw.dim_date (
     date_key     INTEGER PRIMARY KEY,

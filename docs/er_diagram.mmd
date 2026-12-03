@@ -1,0 +1,52 @@
+erDiagram
+    DIM_CUSTOMER ||--o{ FACT_TRANSACTIONS : "customer_key"
+    DIM_MERCHANT ||--o{ FACT_TRANSACTIONS : "merchant_key"
+    DIM_DATE     ||--o{ FACT_TRANSACTIONS : "date_key"
+
+    FACT_TRANSACTIONS {
+        text transaction_id PK
+        int customer_key FK
+        int merchant_key FK
+        int date_key FK
+        timestamp transaction_at
+        numeric amount
+        boolean is_fraud
+        float merchant_lat
+        float merchant_lon
+    }
+
+    DIM_CUSTOMER {
+        int customer_key PK
+        text card_number UK
+        text first_name
+        text last_name
+        text gender
+        date birth_date
+        text job
+        text street
+        text city
+        text state
+        text zip
+        int city_population
+        float customer_lat
+        float customer_lon
+    }
+
+    DIM_MERCHANT {
+        int merchant_key PK
+        text merchant_name UK
+        text category UK
+    }
+
+    DIM_DATE {
+        int date_key PK
+        date full_date UK
+        smallint year
+        smallint quarter
+        smallint month
+        text month_name
+        smallint day
+        smallint day_of_week
+        text day_name
+        boolean is_weekend
+    }

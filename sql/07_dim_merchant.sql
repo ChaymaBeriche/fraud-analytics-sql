@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS dw.dim_merchant;
+DROP TABLE IF EXISTS dw.dim_merchant CASCADE;
 
 CREATE TABLE dw.dim_merchant (
     merchant_key   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
