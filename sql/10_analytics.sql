@@ -154,3 +154,5 @@ SELECT year, month, fraud_amount, previous_amount,
        ROUND(100.0 * (fraud_amount - previous_amount) / previous_amount, 1) AS change_pct
 FROM with_previous
 ORDER BY year, month;
+
+
