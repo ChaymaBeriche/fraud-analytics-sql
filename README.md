@@ -174,7 +174,7 @@ fraud-analytics-sql/
 
 ## Limitations
 
-- June 2020 is incomplete: the data ends on the 21st, so Q3 and Q10 show a lower value for that month.
+- June 2020 is incomplete: the data ends on the 21st, so its monthly figures (Q3, Q10) cover only 21 days and should not be compared directly with a full month.
 - The data is simulated, so the fraud patterns are not real-world patterns.
 - Performance numbers come from one laptop running Docker Desktop. They are good for comparing methods, not as absolute values.
 - The materialized view is refreshed by hand: it is stale between refreshes.
