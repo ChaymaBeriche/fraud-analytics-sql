@@ -96,6 +96,8 @@ Connection details for a BI tool such as Power BI: host `localhost`, port `5432`
 | `14_check.sql` | Sanity checks: staging vs fact, no leftover test rows, view is up to date |
 | `15_function_fraud_rate.sql` | PL/pgSQL function `dw.customer_fraud_rate` |
 | `16_scd2_demo.sql` | Slowly Changing Dimension type 2 demo |
+| `17_fraud_by_category.sql` | Fraud count and rate by merchant category |
+| `18_monthly_volume.sql` | Volume by month, by weekday, December 2019 investigation, fraud rate by month |
 
 Files `06` to `09` use `DROP TABLE ... CASCADE`, so the whole pipeline can be rebuilt on an existing database. The materialized view depends on these tables and is rebuilt by `12`.
 
@@ -171,6 +173,25 @@ fraud-analytics-sql/
     ├── er_diagram.mmd        diagram source (Mermaid)
     └── performance_notes.md  before and after numbers
 ```
+
+## Findings
+
+All figures come from the queries in `17_fraud_by_category.sql` and `18_monthly_volume.sql`. The data is simulated, so these describe the dataset, not real cardholders.
+
+**Fraud by category.** `shopping_net` (1.76%), `misc_net` (1.45%) and `grocery_pos` (1.41%) have the highest fraud rates, against 0.58% overall.
+
+**Weekly cycle.** Monday (3,346 transactions per day) and Sunday (3,254) are the busiest days, about twice Wednesday (1,702).
+
+**December 2019 spike.** December has 4,550 transactions per day, against 2,347 in November and 1,684 in January. Drilling down:
+
+- It is spread over the whole month, not a few days. The ten busiest days are all Sundays and Mondays.
+- The same customers (about 910 active per month) made about twice as many transactions: 154 per customer in December, 73 to 96 in other months.
+- Every one of the 14 categories grew by 1.95x to 2.07x.
+- The average amount stays flat at about 70.
+
+A uniform 2x across customers and categories does not look like real holiday shopping. It most likely comes from the data generator. The cause cannot be proven from the data alone.
+
+**Fraud rate follows volume, not risk.** Monthly fraud counts stay in a narrow band (302 to 592) while volume ranges from 47,791 to 141,060 transactions. So the rate is highest in quiet months (about 1.0% in Jan and Feb 2019) and lowest in busy ones (0.38% in July 2019, 0.42% in December 2019). Comparing monthly fraud rates alone would be misleading.
 
 ## Limitations
 
